@@ -196,7 +196,7 @@ export default function App() {
 
       const fotosHtml = validFotos.map(foto => `
         <div style="page-break-before: always; text-align: center; padding: 40px 20px;">
-          <div style="font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #2e7d32; padding-bottom: 10px; color: #2e7d32; font-size: 16pt;">
+          <div style="font-weight: bold; margin-bottom: 20px; border-bottom: 3px solid #1e40af; padding-bottom: 10px; color: #1e40af; font-size: 16pt; letter-spacing: 1px;">
             COMPROVANTE ANEXO #${foto.id}
           </div>
           <div style="border: 1px solid #ddd; padding: 10px; background-color: #f9f9f9; display: inline-block; border-radius: 8px;">
@@ -210,11 +210,11 @@ export default function App() {
           <head>
             <style>
               body { font-family: 'Arial', sans-serif; padding: 30px; color: #000; font-size: 10pt; line-height: 1.3; }
-              .header { text-align: center; margin-bottom: 25px; border-bottom: 2px solid #000; padding-bottom: 10px; }
-              .header-info { text-align: right; margin-bottom: 20px; font-size: 10pt; }
-              .title-bold { font-weight: bold; margin-bottom: 5px; }
-              table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; }
-              th { border: 1px solid #000; padding: 8px; background-color: #f2f2f2; text-align: center; font-weight: bold; }
+              .header { text-align: center; margin-bottom: 25px; border-bottom: 3px solid #111827; padding-bottom: 15px; background-color: #111827; color: #fff; padding-top: 20px; }
+              .header-info { text-align: right; margin-bottom: 20px; font-size: 10pt; color: #666; font-weight: bold; }
+              .title-bold { font-weight: bold; margin-bottom: 5px; color: #111827; }
+              table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; border-radius: 8px; overflow: hidden; }
+              th { border: 1px solid #e5e7eb; padding: 10px; background-color: #f3f4f6; text-align: center; font-weight: bold; color: #111827; }
               .total-row { font-weight: bold; }
               .legal { font-size: 8pt; margin-top: 20px; }
               .signature { margin-top: 60px; border-top: 1px solid #000; width: 280px; text-align: center; margin-left: auto; margin-right: auto; padding-top: 5px; font-weight: bold; }
@@ -223,14 +223,14 @@ export default function App() {
           </head>
           <body>
             <div class="header">
-              <div style="font-size: 20pt; font-weight: bold; color: #2e7d32; letter-spacing: 2px;">AVANÇAR</div>
-              <div style="font-size: 8pt; text-transform: uppercase;">Associação de Estudos em Políticas Sociais</div>
+              <div style="font-size: 24pt; font-weight: 900; letter-spacing: 4px;">LEPES</div>
+              <div style="font-size: 8pt; text-transform: uppercase; font-weight: 500; opacity: 0.8;">Laboratório de Estudos e Pesquisas em Educação e Economia Social</div>
             </div>
 
             <div class="header-info">Ribeirão Preto, ${dataAtual}</div>
 
-            <div class="title-bold">NOTA DE REEMBOLSO</div>
-            <div class="title-bold">À AVANÇAR ASSOCIAÇÃO DE ESTUDOS EM POLÍTICAS SOCIAIS</div>
+            <div class="title-bold" style="font-size: 14pt; border-left: 4px solid #1e40af; padding-left: 10px;">NOTA DE REEMBOLSO</div>
+            <div style="font-size: 10pt; color: #666; margin-top: 5px;">PARA: LEPES - LABORATÓRIO DE ESTUDOS E PESQUISAS</div>
             <p>Ref: Relatório para reembolso</p>
             <p>Solicito o reembolso no valor expresso abaixo, referente a despesas com as categorias e projeto informados.</p>
             
@@ -248,9 +248,9 @@ export default function App() {
               <tbody>
                 ${despesasHtml}
                 ${linhasExtras}
-                <tr class="total-row">
-                  <td colspan="2" style="border: 1px solid #000; padding: 8px; text-align: center; font-weight: bold;">TOTAL</td>
-                  <td style="border: 1px solid #000; padding: 8px; text-align: right; font-weight: bold;">R$ ${total}</td>
+                <tr class="total-row" style="background-color: #fdfdfd;">
+                  <td colspan="2" style="border: 1px solid #e5e7eb; padding: 10px; text-align: center; font-weight: bold; font-size: 12pt;">TOTAL</td>
+                  <td style="border: 1px solid #e5e7eb; padding: 10px; text-align: right; font-weight: bold; font-size: 12pt; color: #1e40af;">R$ ${total}</td>
                 </tr>
               </tbody>
             </table>
@@ -267,13 +267,14 @@ export default function App() {
 
             <div style="text-align: center; font-weight: bold; margin-top: 30px; font-size: 11pt;">COMPROVANTES</div>
 
-            <div style="margin-top: 40px; text-align: center;">
-              ${signature ? `<img src="${signature}" style="width: 300px; height: auto;" />` : '<div style="height: 60px;"></div>'}
-              <div class="signature">Assinatura do solicitante</div>
+            <div style="margin-top: 50px; text-align: center;">
+              ${signature ? `<img src="${signature}" style="width: 250px; height: auto;" />` : '<div style="height: 80px;"></div>'}
+              <div style="width: 300px; height: 1px; background-color: #000; margin: 0 auto;"></div>
+              <div style="margin-top: 5px; font-weight: bold; font-size: 10pt;">ASSINATURA DO SOLICITANTE</div>
             </div>
 
             <div class="footer">
-              AVANÇAR - Associação de Estudos em Políticas Sociais
+              LEPES - LABORATÓRIO DE ESTUDOS E PESQUISAS EM EDUCAÇÃO E ECONOMIA SOCIAL
             </div>
 
             ${fotosHtml}
@@ -309,13 +310,13 @@ export default function App() {
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
-      <StatusBar style="dark" />
-      <ScrollView style={styles.paper} contentContainerStyle={styles.paperContent}>
+      <StatusBar style="light" />
+      <ScrollView style={styles.paper} contentContainerStyle={styles.paperContent} showsVerticalScrollIndicator={false}>
 
         {/* Cabeçalho do Formulário */}
         <View style={styles.formHeader}>
-          <Text style={styles.brand}>AVANÇAR</Text>
-          <Text style={styles.subBrand}>ASSOCIAÇÃO DE ESTUDOS EM POLÍTICAS SOCIAIS</Text>
+          <Text style={styles.brand}>LEPES</Text>
+          <Text style={styles.subBrand}>LABORATÓRIO DE ESTUDOS E PESQUISAS EM EDUCAÇÃO E ECONOMIA SOCIAL</Text>
           <View style={styles.headerLine} />
         </View>
 
@@ -399,12 +400,12 @@ export default function App() {
 
         <View style={styles.tableActions}>
           <TouchableOpacity style={styles.btnAddRow} onPress={adicionarLinha}>
-            <Ionicons name="add-circle-outline" size={20} color="#2e7d32" />
-            <Text style={styles.btnAddRowText}>Adicionar Linha</Text>
+            <Ionicons name="add-circle" size={20} color="#fff" />
+            <Text style={styles.btnAddRowText}>Nova Despesa</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.btnClear} onPress={limparFormulario}>
-            <Ionicons name="refresh-outline" size={20} color="#666" />
+            <Ionicons name="trash" size={20} color="#fff" />
             <Text style={styles.btnClearText}>Limpar Tudo</Text>
           </TouchableOpacity>
         </View>
@@ -423,8 +424,8 @@ export default function App() {
         {/* Área de Fotos */}
         <View style={styles.photoSection}>
           <TouchableOpacity style={styles.photoBtn} onPress={selecionarFotos}>
-            <Ionicons name="camera" size={24} color="#666" />
-            <Text style={styles.photoBtnText}>Adicionar Comprovantes ({fotos.length})</Text>
+            <Ionicons name="images" size={24} color={BRAND.blue} />
+            <Text style={styles.photoBtnText}>Anexar Comprovantes ({fotos.length})</Text>
           </TouchableOpacity>
 
           <ScrollView horizontal style={styles.photoList}>
@@ -448,24 +449,24 @@ export default function App() {
               <View style={styles.signatureImageContainer}>
                 <Image source={{ uri: signature }} style={styles.signatureImage} resizeMode="contain" />
                 <TouchableOpacity style={styles.btnChangeSignature} onPress={() => setSignature(null)}>
-                  <Ionicons name="trash-outline" size={16} color="#ff4444" />
-                  <Text style={styles.btnChangeSignatureText}>Trocar</Text>
+                  <Ionicons name="refresh-circle" size={20} color={BRAND.red} />
+                  <Text style={styles.btnChangeSignatureText}>Trocar Assinatura</Text>
                 </TouchableOpacity>
               </View>
             ) : (
               <TouchableOpacity onPress={() => setShowSigModal(true)} style={styles.btnSignature}>
-                <Ionicons name="pencil" size={20} color="#2e7d32" style={{ marginBottom: 5 }} />
-                <Text style={styles.btnSignatureText}>Clique aqui para assinar</Text>
+                <Ionicons name="pencil-outline" size={24} color="#9ca3af" style={{ marginBottom: 8 }} />
+                <Text style={styles.btnSignatureText}>Toque aqui para assinar</Text>
               </TouchableOpacity>
             )}
           </View>
           <View style={styles.signatureLine} />
-          <Text style={styles.signatureLabel}>Assinatura do solicitante</Text>
+          <Text style={styles.signatureLabel}>ASSINATURA DO SOLICITANTE</Text>
         </View>
 
 
         <View style={styles.institutionFooter}>
-          <Text style={styles.footerInfo}>AVANÇAR - Associação de Estudos em Políticas Sociais</Text>
+          <Text style={styles.footerInfo}>LEPES - LABORATÓRIO DE ESTUDOS E PESQUISAS</Text>
         </View>
 
         <TouchableOpacity
@@ -551,78 +552,214 @@ export default function App() {
   );
 }
 
+const BRAND = {
+  blue: '#1e40af',   // Blue from logo
+  red: '#be123c',    // Red from logo
+  green: '#15803d',  // Green from logo
+  orange: '#ca8a04', // Orange/Yellow from logo
+  black: '#111827',  // Deep dark
+  gray: '#f3f4f6',   // Light background
+  white: '#ffffff',
+};
+
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#bdbdbd' },
-  paper: { flex: 1, backgroundColor: '#fff', margin: 10, borderRadius: 2, elevation: 4 },
+  container: { flex: 1, backgroundColor: BRAND.gray },
+  paper: {
+    flex: 1,
+    backgroundColor: BRAND.white,
+    margin: 12,
+    borderRadius: 12,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    overflow: 'hidden'
+  },
   paperContent: { padding: 20 },
 
-  formHeader: { alignItems: 'center', marginBottom: 15 },
-  brand: { fontSize: 26, fontWeight: 'bold', color: '#2e7d32', letterSpacing: 2 },
-  subBrand: { fontSize: 8, color: '#333', fontWeight: '600' },
-  headerLine: { width: '100%', height: 2, backgroundColor: '#000', marginTop: 10 },
+  formHeader: {
+    backgroundColor: BRAND.black,
+    padding: 20,
+    alignItems: 'center',
+    borderBottomWidth: 4,
+    borderBottomColor: BRAND.blue
+  },
+  brand: { fontSize: 32, fontWeight: '900', color: BRAND.white, letterSpacing: 4 },
+  subBrand: { fontSize: 9, color: BRAND.gray, textAlign: 'center', marginTop: 5, fontWeight: '500' },
+  headerLine: { width: '100%', height: 1, backgroundColor: 'rgba(255,255,255,0.2)', marginTop: 10 },
 
-  dateContainer: { alignItems: 'flex-end', marginBottom: 15 },
-  dateText: { fontSize: 13, color: '#000' },
+  dateContainer: { alignItems: 'flex-end', marginBottom: 20, marginTop: 15 },
+  dateText: { fontSize: 13, color: '#666', fontWeight: 'bold' },
 
-  formTitle: { fontSize: 14, fontWeight: 'bold', marginBottom: 2 },
-  formSubtitle: { fontSize: 14, fontWeight: 'bold', marginBottom: 15 },
+  formTitle: { fontSize: 18, fontWeight: 'bold', color: BRAND.black, marginBottom: 4 },
+  formSubtitle: { fontSize: 12, fontWeight: '500', color: '#666', marginBottom: 20 },
 
-  refSection: { marginBottom: 15 },
-  textRegular: { fontSize: 13, color: '#333', marginBottom: 5, lineHeight: 18 },
+  refSection: {
+    marginBottom: 20,
+    padding: 15,
+    backgroundColor: BRAND.gray,
+    borderRadius: 10
+  },
+  textRegular: { fontSize: 13, color: '#333', marginBottom: 8, lineHeight: 20 },
 
-  fieldRowFixed: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  fieldLabel: { fontSize: 13, fontWeight: 'bold', color: '#000', width: 90 },
-  fieldInput: { flex: 1, borderBottomWidth: 1, borderBottomColor: '#ccc', paddingVertical: 5, fontSize: 13, color: '#2e7d32', fontWeight: 'bold' },
+  fieldRowFixed: { flexDirection: 'row', alignItems: 'center', marginBottom: 15 },
+  fieldLabel: { fontSize: 13, fontWeight: 'bold', color: BRAND.black, width: 100 },
+  fieldInput: {
+    flex: 1,
+    borderBottomWidth: 2,
+    borderBottomColor: BRAND.blue,
+    paddingVertical: 8,
+    fontSize: 14,
+    color: BRAND.blue,
+    fontWeight: 'bold'
+  },
 
-  table: { borderWidth: 1, borderColor: '#000', marginTop: 10 },
-  tableHeader: { flexDirection: 'row', backgroundColor: '#f0f0f0', borderBottomWidth: 1, borderBottomColor: '#000' },
-  cell: { borderRightWidth: 1, borderRightColor: '#000', padding: 8, justifyContent: 'center' },
-  cellHeaderText: { fontSize: 12, fontWeight: 'bold', textAlign: 'center' },
+  table: {
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+    marginTop: 15,
+    borderRadius: 8,
+    overflow: 'hidden'
+  },
+  tableHeader: {
+    flexDirection: 'row',
+    backgroundColor: BRAND.gray,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e7eb'
+  },
+  cell: { borderRightWidth: 1, borderRightColor: '#e5e7eb', padding: 10, justifyContent: 'center' },
+  cellHeaderText: { fontSize: 12, fontWeight: 'bold', textAlign: 'center', color: BRAND.black },
 
-  tableRow: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#000', alignItems: 'center' },
-  cellInput: { borderRightWidth: 1, borderRightColor: '#000', padding: 8, fontSize: 12, color: '#000', minHeight: 40 },
-  cellBtnRemove: { alignItems: 'center', justifyContent: 'center', padding: 5 },
+  tableRow: {
+    flexDirection: 'row',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e7eb',
+    alignItems: 'center',
+    backgroundColor: '#fff'
+  },
+  cellInput: { borderRightWidth: 1, borderRightColor: '#e5e7eb', padding: 10, fontSize: 13, color: BRAND.black, minHeight: 45 },
+  cellBtnRemove: { alignItems: 'center', justifyContent: 'center', padding: 10 },
 
-  tableTotalRow: { flexDirection: 'row', backgroundColor: '#f9f9f9', borderTopWidth: 1, borderTopColor: '#000' },
-  totalLabelCell: { fontSize: 13, fontWeight: 'bold', textAlign: 'center', color: '#000' },
-  totalValueCell: { fontSize: 13, fontWeight: 'bold', textAlign: 'right', color: '#2e7d32' },
+  tableTotalRow: {
+    flexDirection: 'row',
+    backgroundColor: BRAND.white,
+    borderTopWidth: 2,
+    borderTopColor: BRAND.blue,
+    paddingVertical: 10
+  },
+  totalLabelCell: { fontSize: 15, fontWeight: 'bold', textAlign: 'center', color: BRAND.black },
+  totalValueCell: { fontSize: 15, fontWeight: 'bold', textAlign: 'right', color: BRAND.blue },
 
-  tableActions: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', marginTop: 10 },
-  btnAddRow: { flexDirection: 'row', alignItems: 'center', padding: 10 },
-  btnAddRowText: { marginLeft: 5, color: '#2e7d32', fontSize: 12, fontWeight: 'bold' },
-  btnClear: { flexDirection: 'row', alignItems: 'center', padding: 10 },
-  btnClearText: { marginLeft: 5, color: '#666', fontSize: 12, fontWeight: 'bold' },
+  tableActions: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 15 },
+  btnAddRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    backgroundColor: BRAND.green,
+    borderRadius: 8
+  },
+  btnAddRowText: { marginLeft: 8, color: '#fff', fontSize: 13, fontWeight: 'bold' },
+  btnClear: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    backgroundColor: BRAND.red,
+    borderRadius: 8
+  },
+  btnClearText: { marginLeft: 8, color: '#fff', fontSize: 13, fontWeight: 'bold' },
 
-  obsText: { fontSize: 11, fontStyle: 'italic', marginTop: 10, color: '#444' },
+  obsText: { fontSize: 11, fontStyle: 'italic', marginTop: 15, color: '#6b7280' },
 
-  legalSection: { marginTop: 15, padding: 10, backgroundColor: '#fcfcfc', borderLeftWidth: 3, borderLeftColor: '#2e7d32' },
-  legalHeader: { fontSize: 11, fontWeight: 'bold', marginBottom: 5 },
-  legalText: { fontSize: 10, color: '#555', marginBottom: 3 },
+  legalSection: {
+    marginTop: 20,
+    padding: 15,
+    backgroundColor: '#fffef0',
+    borderLeftWidth: 4,
+    borderLeftColor: BRAND.orange,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#fef3c7'
+  },
+  legalHeader: { fontSize: 12, fontWeight: 'bold', color: BRAND.orange, marginBottom: 8 },
+  legalText: { fontSize: 11, color: '#555', marginBottom: 5, lineHeight: 16 },
 
-  anexoPrompt: { textAlign: 'center', fontWeight: 'bold', marginTop: 20, marginBottom: 10, fontSize: 13 },
-  photoSection: { marginBottom: 20 },
-  photoBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: 12, borderStyle: 'dashed', borderWidth: 1, borderColor: '#ccc', borderRadius: 8 },
-  photoBtnText: { marginLeft: 10, color: '#666', fontSize: 13 },
-  photoList: { marginTop: 10 },
-  photoThumb: { marginRight: 10, position: 'relative' },
-  thumbImg: { width: 80, height: 80, borderRadius: 5 },
-  photoRemove: { position: 'absolute', top: -5, right: -5, backgroundColor: '#fff', borderRadius: 10 },
+  anexoPrompt: { textAlign: 'center', fontWeight: 'bold', marginTop: 25, marginBottom: 15, fontSize: 14, color: BRAND.black },
+  photoSection: { marginBottom: 25 },
+  photoBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+    borderStyle: 'dashed',
+    borderWidth: 2,
+    borderColor: BRAND.blue,
+    borderRadius: 12,
+    backgroundColor: '#eff6ff'
+  },
+  photoBtnText: { marginLeft: 10, color: BRAND.blue, fontSize: 14, fontWeight: 'bold' },
+  photoList: { marginTop: 15 },
+  photoThumb: { marginRight: 12, position: 'relative' },
+  thumbImg: { width: 90, height: 90, borderRadius: 10 },
+  photoRemove: {
+    position: 'absolute',
+    top: -8,
+    right: -8,
+    backgroundColor: BRAND.red,
+    borderRadius: 12,
+    padding: 2,
+    elevation: 3
+  },
 
   footerSpacing: { height: 40 },
-  signatureSection: { width: '80%', alignSelf: 'center', alignItems: 'center', marginTop: 30, marginBottom: 20 },
-  signaturePlaceholder: { height: 100, justifyContent: 'center', alignItems: 'center', width: '100%', marginBottom: 5 },
+  signatureSection: { width: '90%', alignSelf: 'center', alignItems: 'center', marginTop: 40, marginBottom: 30 },
+  signaturePlaceholder: {
+    height: 120,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    marginBottom: 10,
+    backgroundColor: BRAND.gray,
+    borderRadius: 12
+  },
   signatureImageContainer: { alignItems: 'center' },
-  signatureImage: { width: 200, height: 80 },
-  btnChangeSignature: { flexDirection: 'row', alignItems: 'center', marginTop: 5 },
-  btnChangeSignatureText: { marginLeft: 5, color: '#ff4444', fontSize: 11, fontWeight: 'bold' },
-  signatureLine: { width: '80%', height: 1, backgroundColor: '#000' },
-  signatureLabel: { fontSize: 11, fontWeight: 'bold', textAlign: 'center', paddingTop: 5 },
-  btnSignature: { padding: 15, borderStyle: 'dashed', borderWidth: 1, borderColor: '#2e7d32', borderRadius: 8, alignItems: 'center', width: '100%' },
-  btnSignatureText: { color: '#2e7d32', fontSize: 13, fontWeight: 'bold' },
+  signatureImage: { width: 220, height: 90 },
+  btnChangeSignature: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+    padding: 8,
+    backgroundColor: '#fee2e2',
+    borderRadius: 6
+  },
+  btnChangeSignatureText: { marginLeft: 5, color: BRAND.red, fontSize: 12, fontWeight: 'bold' },
+  signatureLine: { width: '90%', height: 2, backgroundColor: BRAND.black },
+  signatureLabel: { fontSize: 12, fontWeight: 'bold', textAlign: 'center', paddingTop: 8, color: BRAND.black },
+  btnSignature: {
+    padding: 20,
+    borderStyle: 'dashed',
+    borderWidth: 2,
+    borderColor: '#9ca3af',
+    borderRadius: 12,
+    alignItems: 'center',
+    width: '90%'
+  },
+  btnSignatureText: { color: '#4b5563', fontSize: 14, fontWeight: 'bold' },
 
-  institutionFooter: { marginTop: 20, alignItems: 'center' },
-  footerInfo: { fontSize: 9, color: '#888' },
+  institutionFooter: { marginTop: 30, paddingBottom: 20, alignItems: 'center' },
+  footerInfo: { fontSize: 10, color: '#9ca3af', fontWeight: '600', letterSpacing: 1 },
 
-  btnAction: { backgroundColor: '#2e7d32', padding: 18, borderRadius: 5, marginTop: 25, alignItems: 'center', elevation: 2 },
-  btnActionText: { color: '#fff', fontWeight: 'bold', fontSize: 14, letterSpacing: 1 },
+  btnAction: {
+    backgroundColor: BRAND.blue,
+    padding: 20,
+    borderRadius: 12,
+    marginTop: 10,
+    alignItems: 'center',
+    elevation: 4,
+    shadowColor: BRAND.blue,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 10
+  },
+  btnActionText: { color: '#fff', fontWeight: 'bold', fontSize: 16, letterSpacing: 1.5 },
 });
