@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Reembolso LEPES",
+    "name": "Reembolso AVANÇAR",
     "slug": "reembolso-avancar",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.avancar.reembolso",
-      "versionCode": 5,
+      "versionCode": 6,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
@@ -40,7 +40,7 @@
         "projectId": "d7f5b94c-f208-4970-aef7-e6bea0637b09"
       }
     },
-    "runtimeVersion": "1.4.0",
+    "runtimeVersion": "1.5.0",
     "updates": {
       "url": "https://u.expo.dev/d7f5b94c-f208-4970-aef7-e6bea0637b09"
     }

@@ -222,7 +222,7 @@ export default function App() {
             </style>
           </head>
           <body>
-            <div class="header" style="background-color: #fff; color: #000; border-bottom: 3px solid #000; padding-bottom: 10px;">
+            <div class="header" style="background-color: #fff; color: #000; border-bottom: 4px solid #000; padding-bottom: 10px;">
               <div style="font-size: 24pt; font-weight: bold; color: #666;">A<span style="color: #4A90E2;">V</span>ANÇAR</div>
               <div style="font-size: 9pt;">Associação de Estudos em Políticas Sociais</div>
             </div>
@@ -315,7 +315,7 @@ export default function App() {
 
         {/* Cabeçalho do Formulário */}
         <View style={styles.formHeader}>
-          <Text style={styles.brand}>A<Text style={{ color: BRAND.blue }}>V</Text>ANÇAR</Text>
+          <Text style={styles.brand}>A<Text style={{ color: '#4A90E2' }}>V</Text>ANÇAR</Text>
           <Text style={styles.subBrand}>Associação de Estudos em Políticas Sociais</Text>
           <View style={styles.headerLine} />
         </View>
@@ -585,7 +585,7 @@ const styles = StyleSheet.create({
   },
   brand: { fontSize: 32, fontWeight: 'bold', color: '#666', letterSpacing: 2 },
   subBrand: { fontSize: 10, color: '#333', textAlign: 'center', marginTop: 2, fontWeight: '500' },
-  headerLine: { width: '100%', height: 3, backgroundColor: BRAND.black, marginTop: 15 },
+  headerLine: { width: '100%', height: 4, backgroundColor: BRAND.black, marginTop: 15 },
 
   dateContainer: { alignItems: 'flex-end', marginBottom: 20, marginTop: 15 },
   dateText: { fontSize: 13, color: '#666', fontWeight: 'bold' },
