@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "Reembolso AVANÇAR",
+    "name": "Reembolso LEPES",
     "slug": "reembolso-avancar",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "splash": {
       "resizeMode": "contain",
-      "backgroundColor": "#4CAF50"
+      "backgroundColor": "#111827"
     },
     "ios": {
       "supportsTablet": true
