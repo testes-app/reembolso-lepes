@@ -1,0 +1,706 @@
+$codigo = @'
+import React,
+{ useState, useEffect
+} from 'react';
+import {
+  StyleSheet,
+  View,
+  Text,
+  TextInput,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+  Alert,
+  Platform,
+} from 'react-native';
+import { StatusBar
+} from 'expo-status-bar';
+import * as ImagePicker from 'expo-image-picker';
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+import * as MailComposer from 'expo-mail-composer';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export default function App() {
+  const [categoria, setCategoria
+  ] = useState('');
+  const [projeto, setProjeto
+  ] = useState('');
+  const [despesas, setDespesas
+  ] = useState([
+    { data: '', descricao: '', valor: ''
+    }
+  ]);
+  const [total, setTotal
+  ] = useState('');
+  const [fotos, setFotos
+  ] = useState([]);
+  const [historico, setHistorico
+  ] = useState([]);
+
+  useEffect(() => {
+    carregarHistorico();
+  },
+  []);
+
+  const carregarHistorico = async () => {
+    try {
+      const dados = await AsyncStorage.getItem('historico_reembolsos');
+      if (dados) {
+        setHistorico(JSON.parse(dados));
+      }
+    } catch (error) {
+      console.log('Erro ao carregar histórico:', error);
+    }
+  };
+
+  const salvarNoHistorico = async (reembolso) => {
+    try {
+      const novoHistorico = [...historico,
+        { ...reembolso, data_criacao: new Date().toISOString()
+        }
+      ];
+      await AsyncStorage.setItem('historico_reembolsos', JSON.stringify(novoHistorico));
+      setHistorico(novoHistorico);
+    } catch (error) {
+      console.log('Erro ao salvar no histórico:', error);
+    }
+  };
+
+  const adicionarDespesa = () => {
+    setDespesas([...despesas,
+      { data: '', descricao: '', valor: ''
+      }
+    ]);
+  };
+
+  const removerDespesa = (index) => {
+    const novasDespesas = despesas.filter((_, i) => i !== index);
+    setDespesas(novasDespesas);
+  };
+
+  const atualizarDespesa = (index, campo, valor) => {
+    const novasDespesas = [...despesas
+    ];
+    novasDespesas[index
+    ][campo
+    ] = valor;
+    setDespesas(novasDespesas);
+  };
+
+  const selecionarFotos = async () => {
+    const { status
+    } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    
+    if (status !== 'granted') {
+      Alert.alert('Permissão necessária', 'Precisamos de permissão para acessar suas fotos');
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsMultipleSelection: true,
+      quality: 0.8,
+    });
+
+    if (!result.canceled) {
+      setFotos([...fotos, ...result.assets
+      ]);
+    }
+  };
+
+  const removerFoto = (index) => {
+    const novasFotos = fotos.filter((_, i) => i !== index);
+    setFotos(novasFotos);
+  };
+
+  const gerarPDF = async () => {
+    if (!categoria || !projeto || despesas.length === 0 || !total) {
+      Alert.alert('Atenção', 'Preencha todos os campos obrigatórios');
+      return;
+    }
+
+    const despesasHTML = despesas
+      .map(
+        (d) => `
+        <tr>
+          <td style="border: 1px solid #000; padding: 8px;">${d.data
+    }</td>
+          <td style="border: 1px solid #000; padding: 8px;">${d.descricao
+    }</td>
+          <td style="border: 1px solid #000; padding: 8px;">R$ ${d.valor
+    }</td>
+        </tr>
+      `
+      )
+      .join('');
+
+    const fotosHTML = fotos
+      .map(
+        (foto) => `
+        <div style="page-break-inside: avoid; margin: 20px 0;">
+          <img src="${foto.uri}" style="max-width: 100%; height: auto;" />
+        </div>
+      `
+      )
+      .join('');
+
+    const html = `
+      <html>
+        <head>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px;
+    }
+            .header { text-align: center; margin-bottom: 30px;
+    }
+            .header h1 { margin: 0; font-size: 24px;
+    }
+            .header p { margin: 5px 0; font-size: 12px;
+    }
+            .info { margin: 20px 0;
+    }
+            .info-row { margin: 10px 0;
+    }
+            table { width: 100%; border-collapse: collapse; margin: 20px 0;
+    }
+            th, td { border: 1px solid #000; padding: 8px; text-align: left;
+    }
+            th { background-color: #f0f0f0;
+    }
+            .total { text-align: right; font-weight: bold; margin: 20px 0;
+    }
+            .fotos { margin-top: 40px;
+    }
+            .fotos h2 { font-size: 18px; margin-bottom: 20px;
+    }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>AVANÇAR</h1>
+            <p>Associação de Estudos em Políticas Sociais</p>
+            <p>Data: ${new Date().toLocaleDateString('pt-BR')
+    }</p>
+          </div>
+
+          <h2>NOTA DE REEMBOLSO</h2>
+          
+          <div class="info">
+            <div class="info-row"><strong>Categoria das despesas:</strong> ${categoria
+    }</div>
+            <div class="info-row"><strong>Projeto de referência:</strong> ${projeto
+    }</div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Despesas</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${despesasHTML
+    }
+            </tbody>
+          </table>
+
+          <div class="total">TOTAL: R$ ${total
+    }</div>
+
+          <div class="fotos">
+            <h2>ANEXAR OS COMPROVANTES ABAIXO</h2>
+            ${fotosHTML
+    }
+          </div>
+
+          <div style="margin-top: 50px; text-align: center; font-size: 10px;">
+            <p>AVANÇAR - Associação de Estudos em Políticas Sociais</p>
+            <p>CNPJ: 26.767.959/0001-02</p>
+            <p>Rua José Leal,
+    705 - Alto da Boa Vista, CEP: 14025-260, Ribeirão Preto/SP</p>
+            <p>Telefone: (16) 3315-3818</p>
+          </div>
+        </body>
+      </html>
+    `;
+
+    try {
+      const { uri
+      } = await Print.printToFileAsync({ html
+      });
+      
+      await salvarNoHistorico({
+        categoria,
+        projeto,
+        despesas,
+        total,
+        numeroFotos: fotos.length,
+      });
+
+      await enviarEmail(uri);
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível gerar o PDF');
+      console.log(error);
+    }
+  };
+
+  const enviarEmail = async (pdfUri) => {
+    const isAvailable = await MailComposer.isAvailableAsync();
+
+    if (!isAvailable) {
+      Alert.alert('Erro', 'Serviço de email não disponível neste dispositivo');
+      return;
+    }
+
+    try {
+      await MailComposer.composeAsync({
+        recipients: ['financeiro@avançar.org.br'
+        ],
+        subject: `Reembolso - ${categoria
+        } - ${new Date().toLocaleDateString('pt-BR')
+        }`,
+        body: `Segue em anexo a nota de reembolso.\n\nCategoria: ${categoria
+        }\nProjeto: ${projeto
+        }\nTotal: R$ ${total
+        }`,
+        attachments: [pdfUri
+        ],
+      });
+
+      Alert.alert('Sucesso', 'Reembolso enviado com sucesso!');
+      limparFormulario();
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível enviar o email');
+      console.log(error);
+    }
+  };
+
+  const limparFormulario = () => {
+    setCategoria('');
+    setProjeto('');
+    setDespesas([
+      { data: '', descricao: '', valor: ''
+      }
+    ]);
+    setTotal('');
+    setFotos([]);
+  };
+
+  return (
+    <View style={styles.container
+  }>
+      <StatusBar style="auto" />
+      <ScrollView style={styles.scrollView
+  } contentContainerStyle={styles.scrollContent
+  }>
+        
+        <View style={styles.header
+  }>
+          <Text style={styles.headerTitle
+  }>Reembolso LEPES</Text>
+          <Text style={styles.headerSubtitle
+  }>Nota de Reembolso</Text>
+        </View>
+
+        <View style={styles.form
+  }>
+          <Text style={styles.label
+  }>Categoria das despesas:</Text>
+          <TextInput
+            style={styles.input
+  }
+            value={categoria
+  }
+            onChangeText={setCategoria
+  }
+            placeholder="Ex: Compras"
+          />
+
+          <Text style={styles.label
+  }>Projeto de referência:</Text>
+          <TextInput
+            style={styles.input
+  }
+            value={projeto
+  }
+            onChangeText={setProjeto
+  }
+            placeholder="Ex: Projeto X"
+          />
+
+          <Text style={styles.label
+  }>Despesas:</Text>
+          
+          {despesas.map((despesa, index) => (
+            <View key={index
+    } style={styles.despesaRow
+    }>
+              <TextInput
+                style={
+      [styles.input, styles.inputSmall
+      ]
+    }
+                value={despesa.data
+    }
+                onChangeText={(text) => atualizarDespesa(index, 'data', text)
+    }
+                placeholder="Data"
+              />
+              <TextInput
+                style={
+      [styles.input, styles.inputMedium
+      ]
+    }
+                value={despesa.descricao
+    }
+                onChangeText={(text) => atualizarDespesa(index, 'descricao', text)
+    }
+                placeholder="Descrição"
+              />
+              <TextInput
+                style={
+      [styles.input, styles.inputSmall
+      ]
+    }
+                value={despesa.valor
+    }
+                onChangeText={(text) => atualizarDespesa(index, 'valor', text)
+    }
+                placeholder="Valor"
+                keyboardType="numeric"
+              />
+              {despesas.length > 1 && (
+                <TouchableOpacity
+                  style={styles.btnRemover
+      }
+                  onPress={() => removerDespesa(index)
+      }
+                >
+                  <Text style={styles.btnRemoverText
+      }>×</Text>
+                </TouchableOpacity>
+              )
+    }
+            </View>
+          ))
+  }
+
+          <TouchableOpacity style={styles.btnAdicionar
+  } onPress={adicionarDespesa
+  }>
+            <Text style={styles.btnAdicionarText
+  }>+ Adicionar Despesa</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.label
+  }>Total:</Text>
+          <TextInput
+            style={styles.input
+  }
+            value={total
+  }
+            onChangeText={setTotal
+  }
+            placeholder="R$ 0,00"
+            keyboardType="numeric"
+          />
+        </View>
+
+        <View style={styles.fotosSection
+  }>
+          <Text style={styles.sectionTitle
+  }>Comprovantes ({fotos.length
+  })</Text>
+          
+          <TouchableOpacity style={styles.btnFoto
+  } onPress={selecionarFotos
+  }>
+            <Text style={styles.btnFotoText
+  }>📷 Adicionar Fotos</Text>
+          </TouchableOpacity>
+
+          <View style={styles.fotosGrid
+  }>
+            {fotos.map((foto, index) => (
+              <View key={index
+    } style={styles.fotoContainer
+    }>
+                <Image source={
+      { uri: foto.uri
+      }
+    } style={styles.fotoPreview
+    } />
+                <TouchableOpacity
+                  style={styles.btnRemoverFoto
+    }
+                  onPress={() => removerFoto(index)
+    }
+                >
+                  <Text style={styles.btnRemoverFotoText
+    }>×</Text>
+                </TouchableOpacity>
+              </View>
+            ))
+  }
+          </View>
+        </View>
+
+        <TouchableOpacity style={styles.btnEnviar
+  } onPress={gerarPDF
+  }>
+          <Text style={styles.btnEnviarText
+  }>📧 Gerar PDF e Enviar</Text>
+        </TouchableOpacity>
+
+        {historico.length > 0 && (
+          <View style={styles.historicoSection
+    }>
+            <Text style={styles.sectionTitle
+    }>Histórico ({historico.length
+    })</Text>
+            {historico.slice(-5).reverse().map((item, index) => (
+              <View key={index
+      } style={styles.historicoItem
+      }>
+                <Text style={styles.historicoCategoria
+      }>{item.categoria
+      }</Text>
+                <Text style={styles.historicoProjeto
+      }>{item.projeto
+      }</Text>
+                <Text style={styles.historicoTotal
+      }>R$ {item.total
+      }</Text>
+              </View>
+            ))
+    }
+          </View>
+        )
+  }
+
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    padding: 20,
+    paddingTop: 50,
+  },
+  header: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 10,
+    marginBottom: 20,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  headerSubtitle: {
+    fontSize: 14,
+    color: '#666',
+    marginTop: 5,
+  },
+  form: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 10,
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#333',
+    marginTop: 15,
+    marginBottom: 5,
+  },
+  input: {
+    backgroundColor: '#f9f9f9',
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 8,
+    padding: 12,
+    fontSize: 14,
+  },
+  despesaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+    gap: 5,
+  },
+  inputSmall: {
+    flex: 1,
+  },
+  inputMedium: {
+    flex: 2,
+  },
+  btnRemover: {
+    width: 30,
+    height: 30,
+    backgroundColor: '#ff4444',
+    borderRadius: 15,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  btnRemoverText: {
+    color: '#fff',
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  btnAdicionar: {
+    backgroundColor: '#4CAF50',
+    padding: 12,
+    borderRadius: 8,
+    marginTop: 10,
+    alignItems: 'center',
+  },
+  btnAdicionarText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  fotosSection: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 10,
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 15,
+  },
+  btnFoto: {
+    backgroundColor: '#2196F3',
+    padding: 15,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  btnFotoText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  fotosGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  fotoContainer: {
+    position: 'relative',
+    width: 100,
+    height: 100,
+  },
+  fotoPreview: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 8,
+  },
+  btnRemoverFoto: {
+    position: 'absolute',
+    top: -5,
+    right: -5,
+    width: 25,
+    height: 25,
+    backgroundColor: '#ff4444',
+    borderRadius: 12.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  btnRemoverFotoText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  btnEnviar: {
+    backgroundColor: '#FF9800',
+    padding: 18,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2
+    },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  btnEnviarText: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  historicoSection: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 10,
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  historicoItem: {
+    backgroundColor: '#f9f9f9',
+    padding: 15,
+    borderRadius: 8,
+    marginBottom: 10,
+    borderLeftWidth: 4,
+    borderLeftColor: '#4CAF50',
+  },
+  historicoCategoria: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  historicoProjeto: {
+    fontSize: 14,
+    color: '#666',
+    marginTop: 5,
+  },
+  historicoTotal: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#4CAF50',
+    marginTop: 5,
+  },
+});
+'@
+
+$codigo | Out-File -FilePath App.js -Encoding UTF8
