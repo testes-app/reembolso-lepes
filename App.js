@@ -222,15 +222,15 @@ export default function App() {
             </style>
           </head>
           <body>
-            <div class="header">
-              <div style="font-size: 24pt; font-weight: 900; letter-spacing: 4px;">LEPES</div>
-              <div style="font-size: 8pt; text-transform: uppercase; font-weight: 500; opacity: 0.8;">Laboratório de Estudos e Pesquisas em Educação e Economia Social</div>
+            <div class="header" style="background-color: #fff; color: #000; border-bottom: 3px solid #000; padding-bottom: 10px;">
+              <div style="font-size: 24pt; font-weight: bold; color: #666;">A<span style="color: #4A90E2;">V</span>ANÇAR</div>
+              <div style="font-size: 9pt;">Associação de Estudos em Políticas Sociais</div>
             </div>
 
             <div class="header-info">Ribeirão Preto, ${dataAtual}</div>
 
-            <div class="title-bold" style="font-size: 14pt; border-left: 4px solid #1e40af; padding-left: 10px;">NOTA DE REEMBOLSO</div>
-            <div style="font-size: 10pt; color: #666; margin-top: 5px;">PARA: LEPES - LABORATÓRIO DE ESTUDOS E PESQUISAS</div>
+            <div class="title-bold" style="font-size: 14pt;">NOTA DE REEMBOLSO</div>
+            <div class="title-bold" style="font-size: 11pt; margin-top: 5px;">A AVANÇAR ASSOCIAÇÃO DE ESTUDOS EM POLÍTICAS SOCIAIS</div>
             <p>Ref: Relatório para reembolso</p>
             <p>Solicito o reembolso no valor expresso abaixo, referente a despesas com as categorias e projeto informados.</p>
             
@@ -274,7 +274,7 @@ export default function App() {
             </div>
 
             <div class="footer">
-              LEPES - LABORATÓRIO DE ESTUDOS E PESQUISAS EM EDUCAÇÃO E ECONOMIA SOCIAL
+              AVANÇAR - Associação de Estudos em Políticas Sociais
             </div>
 
             ${fotosHtml}
@@ -315,8 +315,8 @@ export default function App() {
 
         {/* Cabeçalho do Formulário */}
         <View style={styles.formHeader}>
-          <Text style={styles.brand}>LEPES</Text>
-          <Text style={styles.subBrand}>LABORATÓRIO DE ESTUDOS E PESQUISAS EM EDUCAÇÃO E ECONOMIA SOCIAL</Text>
+          <Text style={styles.brand}>A<Text style={{ color: BRAND.blue }}>V</Text>ANÇAR</Text>
+          <Text style={styles.subBrand}>Associação de Estudos em Políticas Sociais</Text>
           <View style={styles.headerLine} />
         </View>
 
@@ -325,7 +325,7 @@ export default function App() {
         </View>
 
         <Text style={styles.formTitle}>NOTA DE REEMBOLSO</Text>
-        <Text style={styles.formSubtitle}>À AVANÇAR ASSOCIAÇÃO DE ESTUDOS EM POLÍTICAS SOCIAIS</Text>
+        <Text style={styles.formSubtitle}>A AVANÇAR ASSOCIAÇÃO DE ESTUDOS EM POLÍTICAS SOCIAIS</Text>
 
         <View style={styles.refSection}>
           <Text style={styles.textRegular}>Ref: Relatório para reembolso</Text>
@@ -466,7 +466,7 @@ export default function App() {
 
 
         <View style={styles.institutionFooter}>
-          <Text style={styles.footerInfo}>LEPES - LABORATÓRIO DE ESTUDOS E PESQUISAS</Text>
+          <Text style={styles.footerInfo}>AVANÇAR - Associação de Estudos em Políticas Sociais</Text>
         </View>
 
         <TouchableOpacity
@@ -579,15 +579,13 @@ const styles = StyleSheet.create({
   paperContent: { padding: 20 },
 
   formHeader: {
-    backgroundColor: BRAND.black,
+    backgroundColor: BRAND.white,
     padding: 20,
     alignItems: 'center',
-    borderBottomWidth: 4,
-    borderBottomColor: BRAND.blue
   },
-  brand: { fontSize: 32, fontWeight: '900', color: BRAND.white, letterSpacing: 4 },
-  subBrand: { fontSize: 9, color: BRAND.gray, textAlign: 'center', marginTop: 5, fontWeight: '500' },
-  headerLine: { width: '100%', height: 1, backgroundColor: 'rgba(255,255,255,0.2)', marginTop: 10 },
+  brand: { fontSize: 32, fontWeight: 'bold', color: '#666', letterSpacing: 2 },
+  subBrand: { fontSize: 10, color: '#333', textAlign: 'center', marginTop: 2, fontWeight: '500' },
+  headerLine: { width: '100%', height: 3, backgroundColor: BRAND.black, marginTop: 15 },
 
   dateContainer: { alignItems: 'flex-end', marginBottom: 20, marginTop: 15 },
   dateText: { fontSize: 13, color: '#666', fontWeight: 'bold' },
