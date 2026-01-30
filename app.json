@@ -2,7 +2,7 @@
   "expo": {
     "name": "Reembolso LEPES",
     "slug": "reembolso-avancar",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "splash": {
@@ -14,15 +14,11 @@
     },
     "android": {
       "package": "com.avancar.reembolso",
+      "versionCode": 2,
       "permissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.CAMERA"
       ]
     },
     "plugins": [
@@ -38,9 +34,7 @@
         "projectId": "d7f5b94c-f208-4970-aef7-e6bea0637b09"
       }
     },
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "1.1.0",
     "updates": {
       "url": "https://u.expo.dev/d7f5b94c-f208-4970-aef7-e6bea0637b09"
     }
