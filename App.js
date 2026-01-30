@@ -222,15 +222,15 @@ export default function App() {
             </style>
           </head>
           <body>
-            <div class="header" style="background-color: #fff; color: #000; border-bottom: 4px solid #000; padding-bottom: 10px;">
-              <div style="font-size: 24pt; font-weight: bold; color: #666;">A<span style="color: #4A90E2;">V</span>ANÇAR</div>
-              <div style="font-size: 9pt;">Associação de Estudos em Políticas Sociais</div>
+            <div class="header" style="background-color: #fff; color: #000; border-bottom: 6px solid #000; padding-bottom: 10px;">
+              <div style="font-size: 26pt; font-weight: bold; color: #666;">A<span style="color: #4A90E2;">V</span>ANÇAR</div>
+              <div style="font-size: 10pt;">Associação de Estudos em Políticas Sociais</div>
             </div>
 
             <div class="header-info">Ribeirão Preto, ${dataAtual}</div>
 
             <div class="title-bold" style="font-size: 14pt;">NOTA DE REEMBOLSO</div>
-            <div class="title-bold" style="font-size: 11pt; margin-top: 5px;">A AVANÇAR ASSOCIAÇÃO DE ESTUDOS EM POLÍTICAS SOCIAIS</div>
+            <div class="title-bold" style="font-size: 12pt; margin-top: 5px;">A AVANÇAR ASSOCIAÇÃO DE ESTUDOS EM POLÍTICAS SOCIAIS</div>
             <p>Ref: Relatório para reembolso</p>
             <p>Solicito o reembolso no valor expresso abaixo, referente a despesas com as categorias e projeto informados.</p>
             
@@ -583,15 +583,15 @@ const styles = StyleSheet.create({
     padding: 20,
     alignItems: 'center',
   },
-  brand: { fontSize: 32, fontWeight: 'bold', color: '#666', letterSpacing: 2 },
-  subBrand: { fontSize: 10, color: '#333', textAlign: 'center', marginTop: 2, fontWeight: '500' },
-  headerLine: { width: '100%', height: 4, backgroundColor: BRAND.black, marginTop: 15 },
+  brand: { fontSize: 34, fontWeight: 'bold', color: '#666', letterSpacing: 2 },
+  subBrand: { fontSize: 11, color: '#333', textAlign: 'center', marginTop: 2, fontWeight: '500' },
+  headerLine: { width: '100%', height: 6, backgroundColor: BRAND.black, marginTop: 15 },
 
   dateContainer: { alignItems: 'flex-end', marginBottom: 20, marginTop: 15 },
   dateText: { fontSize: 13, color: '#666', fontWeight: 'bold' },
 
   formTitle: { fontSize: 18, fontWeight: 'bold', color: BRAND.black, marginBottom: 4 },
-  formSubtitle: { fontSize: 12, fontWeight: '500', color: '#666', marginBottom: 20 },
+  formSubtitle: { fontSize: 13, fontWeight: 'bold', color: BRAND.black, marginBottom: 20 },
 
   refSection: {
     marginBottom: 20,
