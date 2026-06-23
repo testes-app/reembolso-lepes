@@ -271,6 +271,7 @@ export default function App() {
               ${signature ? `<img src="${signature}" style="width: 250px; height: auto;" />` : '<div style="height: 80px;"></div>'}
               <div style="width: 300px; height: 1px; background-color: #000; margin: 0 auto;"></div>
               <div style="margin-top: 5px; font-weight: bold; font-size: 10pt;">ASSINATURA DO SOLICITANTE</div>
+              <div style="font-size: 10pt; margin-top: 3px;">Carlos Roberto Cornélio</div>
             </div>
 
             <div class="footer">
@@ -462,6 +463,7 @@ export default function App() {
           </View>
           <View style={styles.signatureLine} />
           <Text style={styles.signatureLabel}>ASSINATURA DO SOLICITANTE</Text>
+          <Text style={styles.signatureLabel}>Carlos Roberto Cornélio</Text>
         </View>
 
 
